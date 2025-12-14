@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboTo - AI Recruitment System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #001F3F;
+            --teal: #17A2B8;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333;
+            --white: #FFFFFF;
+            --red-alert: #DC3545;
+            --green-success: #28A745;
+        }
+
+        body {
+            font-family: 'Open Sans', 'Roboto', sans-serif;
+            background-color: var(--light-gray);
+        }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            background-color: var(--navy);
+            padding: 15px 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            background: var(--white);
+            color: var(--navy);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        nav button:hover {
+            background: var(--teal);
+            color: var(--white);
+        }
+
+        nav button.active {
+            background: var(--teal);
+            color: var(--white);
+        }
+
+        /* ========== SCREENS CONTAINER ========== */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            animation: fadeIn 0.3s;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ========== 1. LOGIN SCREEN ========== */
+        .login-container {
+            display: flex;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--navy) 0%, #0a152f 100%);
+        }
+
+        .login-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            padding: 40px;
+        }
+
+        .login-left h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .login-left p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .login-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            padding: 40px;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-form h2 {
+            color: var(--navy);
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--navy);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DDD;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--teal);
+            box-shadow: 0 0 5px rgba(23, 162, 184, 0.3);
+        }
+
+        .form-group.checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group.checkbox input {
+            width: auto;
+        }
+
+        .form-group.checkbox label {
+            margin: 0;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--teal);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background: #138496;
+        }
+
+        .social-login {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #DDD;
+            border-radius: 6px;
+            background: var(--white);
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: var(--teal);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ========== 2. DASHBOARD SCREEN ========== */
+        .dashboard-container {
+            padding: 30px;
+            background: var(--light-gray);
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .search-bar {
+            background: var(--white);
+            padding: 12px 20px;
+            border-radius: 6px;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: 1px solid #DDD;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            background: var(--teal);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid #DDD;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--teal);
+            color: var(--white);
+            border-color: var(--teal);
+        }
+
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .candidate-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .candidate-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .candidate-card-header {
+            background: linear-gradient(135deg, var(--navy), var(--teal));
+            color: var(--white);
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .candidate-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+        }
+
+        .candidate-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .candidate-info p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .match-badge {
+            background: var(--teal);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .candidate-card-body {
+            padding: 15px;
+        }
+
+        .candidate-card-body p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .candidate-card-footer {
+            padding: 15px;
+            border-top: 1px solid #EEE;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid var(--teal);
+            background: var(--white);
+            color: var(--teal);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover {
+            background: var(--teal);
+            color: var(--white);
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .metric-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            color: var(--teal);
+            font-weight: bold;
+        }
+
+        /* ========== 3. CANDIDATE PROFILE SCREEN ========== */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            padding: 30px;
+            background: var(--light-gray);
+            min-height: 100vh;
+        }
+
+        .profile-sidebar {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            height: fit-content;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 48px;
+            color: var(--white);
+        }
+
+        .profile-sidebar h2 {
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .profile-position {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .profile-actions button {
+            flex: 1;
+            padding: 10px;
+            background: var(--teal);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .profile-actions button:hover {
+            background: #138496;
+        }
+
+        .profile-main {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .profile-tabs {
+            display: flex;
+            border-bottom: 2px solid #EEE;
+            background: var(--light-gray);
+        }
+
+        .profile-tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .profile-tab:hover,
+        .profile-tab.active {
+            color: var(--teal);
+            border-bottom-color: var(--teal);
+        }
+
+        .profile-content {
+            padding: 30px;
+            display: none;
+        }
+
+        .profile-content.active {
+            display: block;
+        }
+
+        .radar-chart {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, rgba(23,162,184,0.1), rgba(0,31,63,0.05));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px solid var(--teal);
+        }
+
+        .radar-chart svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .cultural-fit {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(23,162,184,0.1), rgba(40,167,69,0.1));
+            border-radius: 8px;
+        }
+
+        .cultural-fit-score {
+            font-size: 48px;
+            color: var(--teal);
+            font-weight: bold;
+        }
+
+        .cultural-fit-label {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--navy), var(--teal));
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* ========== 4. REVIEW INTERFACE SCREEN ========== */
+        .review-container {
+            padding: 30px;
+            background: var(--light-gray);
+            min-height: 100vh;
+        }
+
+        .review-form {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .review-form h1 {
+            color: var(--navy);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .competency-section {
+            margin-bottom: 30px;
+        }
+
+        .competency-section h3 {
+            color: var(--navy);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .competency-item {
+            margin-bottom: 20px;
+        }
+
+        .competency-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(to right, #ddd 0%, var(--teal) 50%, #ddd 100%);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--teal);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--teal);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .slider-value {
+            min-width: 30px;
+            text-align: center;
+            color: var(--teal);
+            font-weight: bold;
+        }
+
+        .questions-section {
+            margin-bottom: 30px;
+        }
+
+        .questions-section h3 {
+            color: var(--navy);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .questions-section textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #DDD;
+            border-radius: 6px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .bias-alert {
+            background: #fff3cd;
+            border-left: 4px solid var(--red-alert);
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .bias-icon {
+            font-size: 24px;
+            color: var(--red-alert);
+        }
+
+        .bias-content h4 {
+            color: var(--red-alert);
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .bias-content p {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .btn-submit {
+            background: var(--teal);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #138496;
+        }
+
+        .btn-cancel {
+            background: #DDD;
+            color: #333;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* ========== 5. COMMUNICATION SCREEN ========== */
+        .communication-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 0;
+            background: var(--white);
+            min-height: 100vh;
+            max-height: 100vh;
+        }
+
+        .chat-sidebar {
+            background: var(--navy);
+            color: var(--white);
+            padding: 20px;
+            overflow-y: auto;
+            border-right: 1px solid #DDD;
+        }
+
+        .chat-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .chat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-item {
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .chat-item:hover,
+        .chat-item.active {
+            background: var(--teal);
+            border-left-color: var(--white);
+        }
+
+        .chat-item-name {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .chat-item-time {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .chat-main {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-top-bar {
+            background: var(--navy);
+            color: var(--white);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #DDD;
+        }
+
+        .chat-candidate-info h2 {
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+
+        .chat-candidate-status {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.active {
+            background: var(--green-success);
+        }
+
+        .status-dot.pending {
+            background: #FFC107;
+        }
+
+        .status-dot.upcoming {
+            background: #6C757D;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: #F8F9FA;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+            max-width: 70%;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            max-width: 100%;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .message.received .message-bubble {
+            background: var(--white);
+            border: 1px solid #DDD;
+            color: #333;
+        }
+
+        .message.sent .message-bubble {
+            background: var(--teal);
+            color: var(--white);
+            border-radius: 8px 0 8px 8px;
+        }
+
+        .chat-actions {
+            padding: 15px 30px;
+            display: flex;
+            gap: 10px;
+            background: var(--white);
+            border-top: 1px solid #DDD;
+        }
+
+        .schedule-btn {
+            background: var(--green-success);
+            color: var(--white);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .schedule-btn:hover {
+            background: #218838;
+        }
+
+        .template-select {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #DDD;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #DDD;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .send-btn {
+            background: var(--teal);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ========== 6. USER FLOW DIAGRAM ========== */
+        .flowchart-container {
+            padding: 40px;
+            background: var(--light-gray);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flowchart {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 1200px;
+        }
+
+        .flowchart h1 {
+            text-align: center;
+            color: var(--navy);
+            margin-bottom: 40px;
+            font-size: 28px;
+        }
+
+        .flow-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .flow-node {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 120px;
+            min-height: 60px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            color: var(--white);
+            background: var(--navy);
+        }
+
+        .flow-node.start-end {
+            border-radius: 30px;
+            background: var(--teal);
+        }
+
+        .flow-node.process {
+            border-radius: 4px;
+            background: var(--navy);
+        }
+
+        .flow-node.decision {
+            width: 100px;
+            height: 100px;
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            background: #FFC107;
+            color: var(--navy);
+        }
+
+        .flow-node.end {
+            border-radius: 30px;
+            background: var(--green-success);
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: var(--navy);
+        }
+
+        /* ========== 7. MOBILE RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+            }
+
+            .login-left {
+                display: none;
+            }
+
+            .candidates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .communication-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-sidebar {
+                display: none;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <button class="screen-btn active" data-screen="1">Login</button>
+    <button class="screen-btn" data-screen="2">Dashboard</button>
+    <button class="screen-btn" data-screen="3">Profile</button>
+    <button class="screen-btn" data-screen="4">Review</button>
+    <button class="screen-btn" data-screen="5">Chat</button>
+    <button class="screen-btn" data-screen="6">Flow</button>
+    <button class="screen-btn" data-screen="7">Mobile</button>
+</nav>
+
+<!-- SCREEN 1: LOGIN -->
+<div id="screen-1" class="screen active">
+    <div class="login-container">
+        <div class="login-left">
+            <div>
+                <h1>RoboTo</h1>
+                <p>AI-Powered Recruitment & Talent Acquisition System</p>
+            </div>
+        </div>
+        <div class="login-right">
+            <div class="login-form">
+                <h2>Sign In</h2>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label for="role">Select Role</label>
+                    <select id="role">
+                        <option>Recruiter</option>
+                        <option>Candidate</option>
+                        <option>HR Manager</option>
+                    </select>
+                </div>
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="mfa">
+                    <label for="mfa">Enable Multi-Factor Authentication</label>
+                </div>
+                <button class="btn-login">Sign In</button>
+                <div class="social-login">
+                    <button class="social-btn">🔵 Google</button>
+                    <button class="social-btn">in LinkedIn</button>
+                </div>
+                <div class="signup-link">
+                    Don't have an account? <a>Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 2: DASHBOARD -->
+<div id="screen-2" class="screen">
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Recruiter Dashboard</h1>
+            <p>Welcome back! Here are your active candidates and metrics.</p>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search candidates by name, skills, or location...">
+            <button>Search</button>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">AI Match 85%+</button>
+            <button class="filter-btn">Interview Stage</button>
+            <button class="filter-btn">Last 7 Days</button>
+        </div>
+
+        <h2 style="color: #333; margin-bottom: 15px;">AI-Suggested Candidates</h2>
+        <div class="candidates-grid">
+            <div class="candidate-card">
+                <div class="candidate-card-header">
+                    <div class="candidate-avatar">👨</div>
+                    <div>
+                        <div class="candidate-info">
+                            <h3>Rajesh Kumar</h3>
+                            <p>Senior Software Engineer</p>
+                            <span class="match-badge">85% Match</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="candidate-card-body">
+                    <p><strong>Skills:</strong> Python, AWS, JavaScript</p>
+                    <p><strong>Experience:</strong> 6 years</p>
+                    <p><strong>Location:</strong> Bangalore, India</p>
+                </div>
+                <div class="candidate-card-footer">
+                    <button class="btn-small">View Profile</button>
+                    <button class="btn-small">Chat</button>
+                </div>
+            </div>
+
+            <div class="candidate-card">
+                <div class="candidate-card-header">
+                    <div class="candidate-avatar">👩</div>
+                    <div>
+                        <div class="candidate-info">
+                            <h3>Priya Sharma</h3>
+                            <p>Full Stack Developer</p>
+                            <span class="match-badge">90% Match</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="candidate-card-body">
+                    <p><strong>Skills:</strong> React, Node.js, MongoDB</p>
+                    <p><strong>Experience:</strong> 4 years</p>
+                    <p><strong>Location:</strong> Delhi, India</p>
+                </div>
+                <div class="candidate-card-footer">
+                    <button class="btn-small">View Profile</button>
+                    <button class="btn-small">Chat</button>
+                </div>
+            </div>
+
+            <div class="candidate-card">
+                <div class="candidate-card-header">
+                    <div class="candidate-avatar">👨</div>
+                    <div>
+                        <div class="candidate-info">
+                            <h3>Aditya Singh</h3>
+                            <p>Data Scientist</p>
+                            <span class="match-badge">82% Match</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="candidate-card-body">
+                    <p><strong>Skills:</strong> Python, TensorFlow, SQL</p>
+                    <p><strong>Experience:</strong> 5 years</p>
+                    <p><strong>Location:</strong> Pune, India</p>
+                </div>
+                <div class="candidate-card-footer">
+                    <button class="btn-small">View Profile</button>
+                    <button class="btn-small">Chat</button>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: #333; margin-bottom: 15px;">Recruitment Metrics</h2>
+        <div class="metrics-row">
+            <div class="metric-card">
+                <h3>Total Applications</h3>
+                <div class="metric-value">427</div>
+                <p style="color: #666; font-size: 12px; margin-top: 8px;">↑ 12% this week</p>
+            </div>
+            <div class="metric-card">
+                <h3>Interviews Scheduled</h3>
+                <div class="metric-value">34</div>
+                <p style="color: #666; font-size: 12px; margin-top: 8px;">8 this week</p>
+            </div>
+            <div class="metric-card">
+                <h3>Offers Extended</h3>
+                <div class="metric-value">8</div>
+                <p style="color: #666; font-size: 12px; margin-top: 8px;">↑ 2 this week</p>
+            </div>
+            <div class="metric-card">
+                <h3>Avg Time-to-Hire</h3>
+                <div class="metric-value">18 days</div>
+                <p style="color: #666; font-size: 12px; margin-top: 8px;">↓ 5 days from last month</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 3: CANDIDATE PROFILE -->
+<div id="screen-3" class="screen">
+    <div class="profile-container">
+        <div class="profile-sidebar">
+            <div class="profile-avatar-large">👨</div>
+            <h2>Rajesh Kumar</h2>
+            <div class="profile-position">Senior Software Engineer</div>
+            <p style="color: #666; font-size: 12px; margin-bottom: 15px;">Bangalore, India • 6 years exp</p>
+            <div class="profile-actions">
+                <button>Edit</button>
+                <button>Share</button>
+            </div>
+        </div>
+
+        <div class="profile-main">
+            <div class="profile-tabs">
+                <button class="profile-tab active" onclick="switchTab(event, 'resume')">Resume</button>
+                <button class="profile-tab" onclick="switchTab(event, 'skills')">Skills Assessment</button>
+                <button class="profile-tab" onclick="switchTab(event, 'feedback')">Feedback</button>
+                <button class="profile-tab" onclick="switchTab(event, 'notes')">Notes</button>
+            </div>
+
+            <div id="resume" class="profile-content active">
+                <h3 style="color: var(--navy); margin-bottom: 15px;">Professional Summary</h3>
+                <p>Experienced Senior Software Engineer with 6 years of expertise in full-stack development, cloud architecture, and team leadership. Proficient in Python, AWS, JavaScript, and modern DevOps practices. Proven track record of delivering scalable solutions for Fortune 500 companies.</p>
+                
+                <h3 style="color: var(--navy); margin-bottom: 15px; margin-top: 25px;">Experience</h3>
+                <p><strong>Senior Engineer at TechCorp (2022-Present)</strong><br>Led team of 5 engineers, architected microservices platform, reduced deployment time by 60%</p>
+                
+                <p style="margin-top: 10px;"><strong>Software Engineer at DataSystems (2018-2022)</strong><br>Developed full-stack applications, mentored junior developers, improved system performance by 40%</p>
+            </div>
+
+            <div id="skills" class="profile-content">
+                <h3 style="color: var(--navy); margin-bottom: 20px;">Skills Radar Assessment</h3>
+                <div class="radar-chart">
+                    <svg viewBox="0 0 200 200" style="width: 100%; height: 100%;">
+                        <circle cx="100" cy="100" r="80" fill="none" stroke="#17A2B8" stroke-width="1" opacity="0.2"/>
+                        <circle cx="100" cy="100" r="60" fill="none" stroke="#17A2B8" stroke-width="1" opacity="0.4"/>
+                        <circle cx="100" cy="100" r="40" fill="none" stroke="#17A2B8" stroke-width="1" opacity="0.6"/>
+                        <polygon points="100,25 140,60 130,105 100,120 70,105 60,60" fill="#17A2B8" opacity="0.3" stroke="#17A2B8" stroke-width="2"/>
+                        <circle cx="100" cy="25" r="4" fill="#17A2B8"/>
+                        <circle cx="140" cy="60" r="4" fill="#17A2B8"/>
+                        <circle cx="130" cy="105" r="4" fill="#17A2B8"/>
+                        <circle cx="100" cy="120" r="4" fill="#17A2B8"/>
+                        <circle cx="70" cy="105" r="4" fill="#17A2B8"/>
+                        <circle cx="60" cy="60" r="4" fill="#17A2B8"/>
+                        <text x="100" y="20" text-anchor="middle" font-size="10" fill="#001F3F" font-weight="bold">Leadership</text>
+                        <text x="145" y="65" text-anchor="start" font-size="10" fill="#001F3F" font-weight="bold">Collaboration</text>
+                        <text x="135" y="125" text-anchor="end" font-size="10" fill="#001F3F" font-weight="bold">Problem-Solving</text>
+                        <text x="65" y="125" text-anchor="start" font-size="10" fill="#001F3F" font-weight="bold">Communication</text>
+                        <text x="55" y="65" text-anchor="end" font-size="10" fill="#001F3F" font-weight="bold">Initiative</text>
+                        <text x="100" y="155" text-anchor="middle" font-size="10" fill="#001F3F" font-weight="bold">Adaptability</text>
+                    </svg>
+                </div>
+
+                <div class="cultural-fit">
+                    <div class="cultural-fit-score">92%</div>
+                    <div class="cultural-fit-label">Cultural Fit Score</div>
+                </div>
+
+                <div style="margin-top: 25px;">
+                    <h4 style="color: #333; margin-bottom: 10px;">Technical Skills</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedback" class="profile-content">
+                <h3 style="color: var(--navy); margin-bottom: 15px;">Interview Feedback</h3>
+                <div style="background: #f0f8ff; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
+                    <strong style="color: var(--navy);">Technical Interview - Excellent</strong>
+                    <p style="margin-top: 8px; color: #666;">Strong problem-solving skills demonstrated during coding challenges. Great understanding of system design principles.</p>
+                </div>
+                <div style="background: #f0f8ff; padding: 15px; border-radius: 6px;">
+                    <strong style="color: var(--navy);">HR Round - Very Good</strong>
+                    <p style="margin-top: 8px; color: #666;">Good communication skills, clear career goals, good culture fit. Team would work well with this candidate.</p>
+                </div>
+            </div>
+
+            <div id="notes" class="profile-content">
+                <h3 style="color: var(--navy); margin-bottom: 15px;">Internal Notes</h3>
+                <textarea style="width: 100%; padding: 15px; border: 1px solid #DDD; border-radius: 6px; font-size: 13px; min-height: 150px;" placeholder="Add notes about this candidate...">Strong technical skills, good for our senior architect role. Salary expectations: 25-28 LPA. Available to join in 30 days.</textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 4: PERFORMANCE REVIEW -->
+<div id="screen-4" class="screen">
+    <div class="review-container">
+        <div class="review-form">
+            <h1>Performance Review</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Candidate: Rajesh Kumar | Role: Senior Software Engineer</p>
+
+            <div class="competency-section">
+                <h3>Competency Assessment (Rate 1-5)</h3>
+
+                <div class="competency-item">
+                    <div class="competency-label">
+                        <span>Leadership & Decision Making</span>
+                        <span id="value-1">4</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="5" value="4" oninput="updateSlider(1, this.value)">
+                        <span class="slider-value"><span id="slider-1">4</span>/5</span>
+                    </div>
+                </div>
+
+                <div class="competency-item">
+                    <div class="competency-label">
+                        <span>Technical Expertise</span>
+                        <span id="value-2">5</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="5" value="5" oninput="updateSlider(2, this.value)">
+                        <span class="slider-value"><span id="slider-2">5</span>/5</span>
+                    </div>
+                </div>
+
+                <div class="competency-item">
+                    <div class="competency-label">
+                        <span>Collaboration & Teamwork</span>
+                        <span id="value-3">4</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="5" value="4" oninput="updateSlider(3, this.value)">
+                        <span class="slider-value"><span id="slider-3">4</span>/5</span>
+                    </div>
+                </div>
+
+                <div class="competency-item">
+                    <div class="competency-label">
+                        <span>Communication Skills</span>
+                        <span id="value-4">3</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="5" value="3" oninput="updateSlider(4, this.value)">
+                        <span class="slider-value"><span id="slider-4">3</span>/5</span>
+                    </div>
+                </div>
+
+                <div class="competency-item">
+                    <div class="competency-label">
+                        <span>Innovation & Problem Solving</span>
+                        <span id="value-5">4</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="5" value="4" oninput="updateSlider(5, this.value)">
+                        <span class="slider-value"><span id="slider-5">4</span>/5</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="questions-section">
+                <h3>AI-Generated Interview Questions Response</h3>
+                <textarea placeholder="Enter candidate's responses or your observations...">
+Q1: Describe your approach to mentoring junior developers.
+- Excellent mentoring approach. Structured learning plan, regular 1-on-1s.
+
+Q2: Tell us about your greatest technical achievement.
+- Successfully architected and implemented microservices platform serving 10M users.
+
+Q3: How do you stay updated with technology trends?
+- Active open-source contributor, reads technical blogs, attends conferences regularly.</textarea>
+            </div>
+
+            <div class="bias-alert">
+                <div class="bias-icon">⚠️</div>
+                <div class="bias-content">
+                    <h4>Potential Bias Detected</h4>
+                    <p>Your assessment shows high correlation with previous reviews for candidates from similar backgrounds. Consider diversifying your evaluation criteria.</p>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-submit">Submit Review</button>
+                <button class="btn-cancel">Save as Draft</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 5: COMMUNICATION/CHAT -->
+<div id="screen-5" class="screen">
+    <div class="communication-container">
+        <div class="chat-sidebar">
+            <div class="chat-header">Messages</div>
+            <div class="chat-list">
+                <div class="chat-item active">
+                    <div class="chat-item-name">Rajesh Kumar</div>
+                    <div class="chat-item-time">2 mins ago</div>
+                </div>
+                <div class="chat-item">
+                    <div class="chat-item-name">Priya Sharma</div>
+                    <div class="chat-item-time">1 hour ago</div>
+                </div>
+                <div class="chat-item">
+                    <div class="chat-item-name">Aditya Singh</div>
+                    <div class="chat-item-time">5 hours ago</div>
+                </div>
+                <div class="chat-item">
+                    <div class="chat-item-name">Neha Gupta</div>
+                    <div class="chat-item-time">Yesterday</div>
+                </div>
+                <div class="chat-item">
+                    <div class="chat-item-name">Vikram Patel</div>
+                    <div class="chat-item-time">3 days ago</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-main">
+            <div class="chat-top-bar">
+                <div>
+                    <div class="chat-candidate-info">
+                        <h2>Rajesh Kumar</h2>
+                        <div class="chat-candidate-status">Senior Software Engineer • Available</div>
+                    </div>
+                    <div class="status-bar">
+                        <div class="status-item">
+                            <span class="status-dot active"></span>
+                            <span>Screening: Active</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-dot pending"></span>
+                            <span>Assessment: Pending</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-dot upcoming"></span>
+                            <span>Interview: Upcoming</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="schedule-btn">📅 Schedule Interview</button>
+            </div>
+
+            <div class="chat-messages">
+                <div class="message received">
+                    <div class="message-bubble">Hi! I received your message about the Senior Engineer role. I'm very interested!</div>
+                </div>
+                <div class="message received">
+                    <div class="message-bubble">Could you share more details about the team structure and tech stack?</div>
+                </div>
+                <div class="message sent">
+                    <div class="message-bubble">Great! We have a team of 12 engineers working on cloud infrastructure. We primarily use Python, AWS, and Kubernetes. Would you be available for an initial technical discussion this week?</div>
+                </div>
+                <div class="message received">
+                    <div class="message-bubble">That sounds perfect! I have extensive experience with all those technologies. I'm free on Wednesday or Thursday afternoon.</div>
+                </div>
+                <div class="message sent">
+                    <div class="message-bubble">Excellent! Let's schedule it for Wednesday at 3 PM. I'll send you the meeting link shortly via email.</div>
+                </div>
+            </div>
+
+            <div class="chat-actions">
+                <button class="schedule-btn">📅 Schedule Interview</button>
+                <select class="template-select">
+                    <option>Select Template...</option>
+                    <option>Interview Confirmation</option>
+                    <option>Job Offer</option>
+                    <option>Feedback Request</option>
+                    <option>Next Steps</option>
+                </select>
+                <div class="chat-input">
+                    <input type="text" placeholder="Type your message...">
+                    <button class="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 6: USER FLOW DIAGRAM -->
+<div id="screen-6" class="screen">
+    <div class="flowchart-container">
+        <div class="flowchart">
+            <h1>RoboTo User Flow Diagram</h1>
+            <div class="flow-diagram">
+                <div class="flow-node start-end">START</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node process">LOGIN</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node decision">ROLE?</div>
+                <br><br>
+                <div style="width: 100%; display: flex; justify-content: center; gap: 60px; margin: 30px 0;">
+                    <div>
+                        <div class="flow-arrow" style="transform: rotate(-90deg);">↓</div>
+                        <div class="flow-node process">RECRUITER</div>
+                        <div class="flow-arrow" style="transform: rotate(-90deg);">↓</div>
+                        <div class="flow-node process">DASHBOARD</div>
+                        <div class="flow-arrow" style="transform: rotate(-90deg);">↓</div>
+                        <div class="flow-node decision">ACTION?</div>
+                    </div>
+                    <div>
+                        <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                        <div class="flow-node process">CANDIDATE</div>
+                        <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                        <div class="flow-node process">PROFILE</div>
+                        <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                        <div class="flow-node decision">TRACK?</div>
+                    </div>
+                </div>
+                <div style="width: 100%; display: flex; justify-content: center; gap: 40px; margin: 30px 0;">
+                    <div>
+                        <div class="flow-node process">VIEW PROFILE</div>
+                        <div style="text-align: center; color: var(--navy); font-size: 12px; margin: 5px 0;">↓</div>
+                    </div>
+                    <div>
+                        <div class="flow-node process">CONDUCT REVIEW</div>
+                        <div style="text-align: center; color: var(--navy); font-size: 12px; margin: 5px 0;">↓</div>
+                    </div>
+                    <div>
+                        <div class="flow-node process">CHAT</div>
+                        <div style="text-align: center; color: var(--navy); font-size: 12px; margin: 5px 0;">↓</div>
+                    </div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node end">HIRE OFFER</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node start-end">END</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 7: MOBILE DASHBOARD -->
+<div id="screen-7" class="screen">
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Mobile Dashboard</h1>
+            <p>Recruitment on the go!</p>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search candidates...">
+            <button>🔍</button>
+        </div>
+
+        <div class="filter-buttons" style="justify-content: center; flex-wrap: wrap;">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Top Match</button>
+            <button class="filter-btn">Recent</button>
+        </div>
+
+        <h2 style="color: #333; margin-bottom: 15px; font-size: 16px;">Quick Candidates</h2>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="candidate-card">
+                <div class="candidate-card-header">
+                    <div class="candidate-avatar">👨</div>
+                    <div>
+                        <div class="candidate-info">
+                            <h3 style="font-size: 16px;">Rajesh Kumar</h3>
+                            <p>Senior Engineer</p>
+                            <span class="match-badge">88% Match</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="candidate-card-footer">
+                    <button class="btn-small">Profile</button>
+                    <button class="btn-small">Chat</button>
+                </div>
+            </div>
+
+            <div class="candidate-card">
+                <div class="candidate-card-header">
+                    <div class="candidate-avatar">👩</div>
+                    <div>
+                        <div class="candidate-info">
+                            <h3 style="font-size: 16px;">Priya Sharma</h3>
+                            <p>Full Stack Dev</p>
+                            <span class="match-badge">91% Match</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="candidate-card-footer">
+                    <button class="btn-small">Profile</button>
+                    <button class="btn-small">Chat</button>
+                </div>
+            </div>
+
+            <div class="candidate-card">
+                <div class="candidate-card-header">
+                    <div class="candidate-avatar">👨</div>
+                    <div>
+                        <div class="candidate-info">
+                            <h3 style="font-size: 16px;">Aditya Singh</h3>
+                            <p>Data Scientist</p>
+                            <span class="match-badge">84% Match</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="candidate-card-footer">
+                    <button class="btn-small">Profile</button>
+                    <button class="btn-small">Chat</button>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: #333; margin: 25px 0 15px; font-size: 16px;">Quick Metrics</h2>
+        <div class="metrics-row">
+            <div class="metric-card">
+                <h3>Applications</h3>
+                <div class="metric-value" style="font-size: 24px;">427</div>
+            </div>
+            <div class="metric-card">
+                <h3>Interviews</h3>
+                <div class="metric-value" style="font-size: 24px;">34</div>
+            </div>
+            <div class="metric-card">
+                <h3>Offers</h3>
+                <div class="metric-value" style="font-size: 24px;">8</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Navigation
+    document.querySelectorAll('.screen-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const screenNum = btn.dataset.screen;
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(`screen-${screenNum}`).classList.add('active');
+            document.querySelectorAll('.screen-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+
+    // Profile Tabs
+    function switchTab(event, tabName) {
+        document.querySelectorAll('.profile-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // Sliders
+    function updateSlider(id, value) {
+        document.getElementById(`slider-${id}`).textContent = value;
+    }
+</script>
+
+</body>
+</html>
